@@ -124,7 +124,7 @@ How it works:
    - `list_upcoming_events`: author meetings and signings.
    - `get_book_details`: a book's description from Google Books, by ISBN. Only used when the customer asks for details or a comparison.
 2. When the model asks for a tool, the backend validates the arguments with zod, runs the query, and sends the result back.
-3. This repeats until the model gives its answer, with a maximum of 6 iterations. If the limit is hit, or the answer is cut off, a polite fallback message is returned, and the reason is logged.
+3. This repeats until the model gives its answer, with a maximum of 6 iterations. If the limit is hit, the answer is cut off or the model returns an empty text, a polite fallback message is returned (the first two cases are logged).
 4. The system prompt tells the model to recommend only books returned by the tools, to summarise descriptions instead of inventing content, and to say so when nothing matches.
 
 The conversation history comes from the browser, so a visitor could edit it. That only affects their own conversation: every tool is read-only and the size limits still apply.
