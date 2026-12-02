@@ -1,3 +1,4 @@
+import Image from "next/image";
 import styles from "@/styles/Events.module.css";
 import type { ShopEvent } from "@/types/ShopEvent";
 import { useState } from "react";
@@ -31,6 +32,24 @@ function getPastEvents(events: ShopEvent[]): ShopEvent[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+// One card, used by both lists (it was written twice before the photo was added)
+function EventCard({ event, locale }: { event: ShopEvent; locale: Locale }) {
+  return (
+    <li className={styles.card}>
+      {event.imageUrl && (
+        <div className={styles.imageWrapper}>
+          <Image src={event.imageUrl} alt="" fill sizes="(max-width: 640px) 100vw, 320px" className={styles.image} />
+        </div>
+      )}
+      <p className={styles.date}>
+        {formatDate(event.date, locale)} · {event.time}
+      </p>
+      <h3>{event.title}</h3>
+      <p>{event.description}</p>
+    </li>
+  );
+}
+
 export default function Events({ events }: EventsProps) {
   const { t, locale } = useTranslation();
   const [showPast, setShowPast] = useState(false);
@@ -45,13 +64,7 @@ export default function Events({ events }: EventsProps) {
 
       <ul className={styles.list}>
         {upcomingEvents.map((event) => (
-          <li key={event.id} className={styles.card}>
-            <p className={styles.date}>
-              {formatDate(event.date, locale)} · {event.time}
-            </p>
-            <h3>{event.title}</h3>
-            <p>{event.description}</p>
-          </li>
+          <EventCard key={event.id} event={event} locale={locale} />
         ))}
       </ul>
 
@@ -67,13 +80,7 @@ export default function Events({ events }: EventsProps) {
       {showPast && (
         <ul className={`${styles.list} ${styles.past}`}>
           {pastEvents.map((event) => (
-            <li key={event.id} className={styles.card}>
-              <p className={styles.date}>
-                {formatDate(event.date, locale)} · {event.time}
-              </p>
-              <h3>{event.title}</h3>
-              <p>{event.description}</p>
-            </li>
+            <EventCard key={event.id} event={event} locale={locale} />
           ))}
         </ul>
       )}

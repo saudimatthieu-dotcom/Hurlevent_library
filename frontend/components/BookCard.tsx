@@ -10,8 +10,13 @@ type BookCardProps = {
 };
 
 function coverSources(book: Book): string[] {
+  const sources: string[] = [];
+  // The bookseller's own photo (coups de cœur, uploaded in Sanity) comes first
+  if (book.photoUrl) {
+    sources.push(book.photoUrl);
+  }
   // default=false makes Open Library answer 404 instead of a blank image when it has no cover
-  const sources = [`https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`];
+  sources.push(`https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`);
   if (book.coverUrl) {
     sources.push(book.coverUrl);
   }

@@ -97,3 +97,29 @@ describe("get_book_details", () => {
     expect(await executeTool("get_book_details", { isbn: "9782013225588" })).toEqual({ found: false });
   });
 });
+
+// Events and picks come from Sanity: the same fake fetch stands in for Sanity's HTTP API
+describe("list_upcoming_events and list_picks (Sanity)", () => {
+  beforeEach(() => {
+    process.env.SANITY_PROJECT_ID = "test1234";
+  });
+
+  it("asks Sanity for upcoming events only, with today's date as a parameter", async () => {
+    const events = [{ title: "Club de lecture", date: "2099-01-07", time: "19h30", description: "…" }];
+    mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ({ result: events }) });
+
+    expect(await executeTool("list_upcoming_events", {})).toEqual(events);
+
+    const url = new URL(String(mockFetch.mock.calls[0][0]));
+    expect(url.hostname).toBe("test1234.api.sanity.io");
+    expect(url.searchParams.get("query")).toContain("date >= $today");
+    // Sent as JSON: the date in quotes
+    expect(url.searchParams.get("$today")).toMatch(/^"\d{4}-\d{2}-\d{2}"$/);
+  });
+
+  it("fails loudly when Sanity is down, instead of answering an empty list", async () => {
+    mockFetch.mockResolvedValueOnce({ ok: false, status: 503, json: async () => ({}) });
+
+    await expect(executeTool("list_picks", {})).rejects.toThrow("Sanity answered 503");
+  });
+});

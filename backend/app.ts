@@ -6,8 +6,7 @@ import { rateLimit } from "express-rate-limit";
 import booksRouter from "./routes/books";
 import reservationsRouter from "./routes/reservations";
 import adminsRouter from "./routes/admins";
-import eventsRouter from "./routes/events";
-import picksRouter from "./routes/picks";
+// Events and picks moved to Sanity (studio/): no more routes/events.ts and routes/picks.ts
 import catalogRouter from "./routes/catalog";
 import assistantRouter from "./routes/assistant"
 
@@ -41,8 +40,6 @@ app.get("/", (req, res) => {
 app.use("/books", booksRouter);
 app.use("/reservations", reservationsRouter);
 app.use("/admins", adminsRouter);
-app.use("/events", eventsRouter);
-app.use("/picks", picksRouter);
 app.use("/catalog", catalogRouter);
 app.use("/assistant", assistantRouter);
 

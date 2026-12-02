@@ -5,20 +5,22 @@ import About from "@/components/About";
 import PracticalInfo from "@/components/PracticalInfo";
 import type { ShopEvent } from "@/types/ShopEvent";
 import type { Pick } from "@/types/Book";
+import type { SiteSettings } from "@/types/SiteSettings";
 
 type HomeProps = {
   events: ShopEvent[];
   picks: Pick[];
+  settings: SiteSettings;
 };
 
-export default function Home({ events, picks }: HomeProps) {
+export default function Home({ events, picks, settings }: HomeProps) {
   return (
     <>
-      <Hero />
+      <Hero settings={settings} />
       <Events events={events} />
       <Picks picks={picks} />
-      <About />
-      <PracticalInfo />
+      <About text={settings.about} />
+      <PracticalInfo hours={settings.hours} />
     </>
   );
 }

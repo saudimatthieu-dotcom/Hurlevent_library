@@ -22,6 +22,19 @@
   border-radius: 4px;
 }
 
+/* Negative margins: the photo goes to the card's edges, over its padding */
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 4 / 5; /* the shape of an Instagram post, where the shop's posters come from */
+  margin: -1.5rem -1.5rem 1rem;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+}
+
+.image {
+  object-fit: cover;
+}
+
 .date {
   color: var(--lime);
   margin-bottom: 0.5rem;

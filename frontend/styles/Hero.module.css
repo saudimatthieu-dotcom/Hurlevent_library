@@ -18,6 +18,16 @@
   background: linear-gradient(transparent, rgba(42, 41, 36, 0.85));
 }
 
+.notice {
+  width: fit-content;
+  margin-bottom: 1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .title {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
 }

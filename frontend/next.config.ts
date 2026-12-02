@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "covers.openlibrary.org" },
       { protocol: "https", hostname: "books.google.com" },
+      // Photos uploaded in Sanity Studio (hero, events, coups de cœur)
+      { protocol: "https", hostname: "cdn.sanity.io" },
     ],
   },
 };

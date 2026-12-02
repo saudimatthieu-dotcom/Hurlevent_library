@@ -1,8 +1,12 @@
 import styles from "@/styles/PracticalInfo.module.css";
-import { openingHours } from "@/data/openingHours";
 import { useTranslation } from "@/utils/i18n";
+import type { OpeningHours } from "@/types/OpeningHours";
 
-export default function PracticalInfo() {
+type PracticalInfoProps = {
+  hours: OpeningHours[]; // from Sanity, Monday first
+};
+
+export default function PracticalInfo({ hours }: PracticalInfoProps) {
   const { t } = useTranslation();
 
   return (
@@ -14,7 +18,7 @@ export default function PracticalInfo() {
           <h3>{t.info.hours}</h3>
           <table className={styles.hours}>
             <tbody>
-              {openingHours.map((item, index) => (
+              {hours.map((item, index) => (
                 <tr key={t.days[index]}>
                   <th scope="row">{t.days[index]}</th>
                   <td>

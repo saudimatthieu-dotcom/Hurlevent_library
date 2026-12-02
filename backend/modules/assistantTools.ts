@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type Groq from "groq-sdk";
 import prisma from "../models/prisma";
+import { sanityQuery } from "./sanity";
 import type { GoogleBooksResponse } from "../types/GoogleBooks";
 
 type Tool = Groq.Chat.ChatCompletionTool;
@@ -95,22 +96,25 @@ async function searchCatalog({ query, limit }: z.infer<typeof searchCatalogInput
   });
 }
 
+// Events and picks are edited in Sanity Studio now; the catalogue stays in Postgres
+type PickSummary = { isbn: string; title: string; author: string; note: string | null };
+type EventSummary = { title: string; date: string; time: string; description: string };
+
 async function listPicks() {
-  return prisma.pick.findMany({
-    select: { isbn: true, title: true, author: true, note: true },
-    orderBy: { createdAt: "desc" },
-    take: 10,
-  });
+  // Postgres: prisma.pick.findMany({ select: { isbn, title, author, note }, orderBy: { createdAt: "desc" }, take: 10 })
+  // [0...10] = the first 10 (like take: 10); {…} = the fields to keep (like select)
+  return sanityQuery<PickSummary[]>(
+    `*[_type == "pick"] | order(_createdAt desc)[0...10] { isbn, title, author, note }`
+  );
 }
 
 async function listUpcomingEvents() {
   const today = new Date().toISOString().slice(0, 10);
-  return prisma.event.findMany({
-    where: { date: { gte: today } },
-    select: { title: true, date: true, time: true, description: true },
-    orderBy: { date: "asc" },
-    take: 10,
-  });
+  // Postgres: prisma.event.findMany({ where: { date: { gte: today } }, orderBy: { date: "asc" }, take: 10, select: … })
+  return sanityQuery<EventSummary[]>(
+    `*[_type == "event" && date >= $today] | order(date asc)[0...10] { title, date, time, description }`,
+    { today }
+  );
 }
 
 // Read-only call to Google Books: the description is fetched, never stored

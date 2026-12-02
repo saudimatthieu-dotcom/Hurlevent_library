@@ -1,19 +1,20 @@
 import { useCallback, useState } from "react";
 import AdminSignIn from "@/components/AdminSignIn";
 import AdminReservations from "@/components/AdminReservations";
-import AdminEvents from "@/components/AdminEvents";
-import AdminPicks from "@/components/AdminPicks";
 import AdminCatalog from "@/components/AdminCatalog";
 import styles from "@/styles/Admin.module.css";
 
 const TOKEN_KEY = "adminToken";
 
-type AdminTab = "reservations" | "events" | "picks" | "catalog";
+// Where the booksellers edit events, coups de cœur, hours and texts (Sanity Studio, the studio/ folder)
+const STUDIO_URL = process.env.NEXT_PUBLIC_STUDIO_URL ?? "http://localhost:3333";
+
+// Postgres: type AdminTab = "reservations" | "events" | "picks" | "catalog";
+// Events and picks moved to Sanity: this admin keeps what the Express API manages
+type AdminTab = "reservations" | "catalog";
 
 const TABS: { value: AdminTab; label: string }[] = [
   { value: "reservations", label: "Réservations" },
-  { value: "events", label: "Rencontres" },
-  { value: "picks", label: "Coups de cœur" },
   { value: "catalog", label: "Catalogue" },
 ];
 
@@ -58,9 +59,14 @@ export default function AdminPanel() {
         ))}
       </nav>
 
+      <p className={styles.muted}>
+        Rencontres, coups de cœur, horaires et textes du site :{" "}
+        <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer">
+          ouvrir le Studio
+        </a>
+      </p>
+
       {tab === "reservations" && <AdminReservations {...tabProps} />}
-      {tab === "events" && <AdminEvents {...tabProps} />}
-      {tab === "picks" && <AdminPicks {...tabProps} />}
       {tab === "catalog" && <AdminCatalog {...tabProps} />}
     </section>
   );

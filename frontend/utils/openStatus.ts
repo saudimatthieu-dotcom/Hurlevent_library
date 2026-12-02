@@ -1,14 +1,15 @@
-import { openingHours } from "@/data/openingHours";
 import type { Dictionary } from "@/locales/fr";
+import type { OpeningHours } from "@/types/OpeningHours";
 
 export type OpenStatus = {
   isOpen: boolean;
   label: string;
 };
 
-export function getOpenStatus(now: Date, t: Dictionary): OpenStatus {
+// The hours are a parameter now (they come from Sanity), instead of being imported from data/openingHours.ts
+export function getOpenStatus(now: Date, hours: OpeningHours[], t: Dictionary): OpenStatus {
   const dayIndex = (now.getDay() + 6) % 7; // JS: 0 = Sunday → our array starts on Monday
-  const today = openingHours[dayIndex];
+  const today = hours[dayIndex];
 
   if (!today.open || !today.close) {
     return { isOpen: false, label: t.openStatus.closedToday };

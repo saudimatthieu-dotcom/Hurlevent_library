@@ -10,26 +10,8 @@ datasource db {
   provider = "postgresql"
 }
 
-model Event {
-  id          Int      @id @default(autoincrement())
-  title       String
-  date        String // "YYYY-MM-DD", kept as text so no timezone shifts the day
-  time        String
-  description String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-}
-
-model Pick {
-  id        Int      @id @default(autoincrement())
-  isbn      String   @unique
-  title     String
-  author    String
-  coverUrl  String?
-  note      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
+// Event and Pick moved to Sanity (studio/schemaTypes/event.ts and pick.ts) on 2026-12-02.
+// Postgres keeps what the shop's own logic needs: the catalogue, reservations and admin accounts.
 
 model CatalogBook {
   id        Int      @id @default(autoincrement())

@@ -2,8 +2,9 @@ import "dotenv/config";
 import mongoose from "mongoose";
 import prisma from "../models/prisma";
 
-// One-off copy of every MongoDB collection into PostgreSQL. Mongo is the source: the Postgres tables are
+// One-off copy of the MongoDB collections into PostgreSQL. Mongo is the source: the Postgres tables are
 // emptied first, so the script can be run again (for example against the hosted database when deploying).
+// The Mongo "events" and "picks" collections are not copied: since 2026-12-02 they live in Sanity.
 // Usage: npx tsx scripts/copyFromMongo.ts --yes
 
 // The raw Mongo documents, read without the old Mongoose models
@@ -27,8 +28,6 @@ async function copyFromMongo() {
 
   await mongoose.connect(process.env.CONNECTION_STRING ?? "");
 
-  const events = await readCollection("events");
-  const picks = await readCollection("picks");
   const catalog = await readCollection("catalogbooks");
   const reservations = await readCollection("reservations");
   const admins = await readCollection("admins");
@@ -36,26 +35,7 @@ async function copyFromMongo() {
   // A transaction: if any insert fails, nothing is changed in Postgres
   await prisma.$transaction([
     // RESTART IDENTITY resets the ids, so the copied rows start again at 1
-    prisma.$executeRaw`TRUNCATE "Event", "Pick", "CatalogBook", "Reservation", "Admin" RESTART IDENTITY`,
-    prisma.event.createMany({
-      data: events.map((doc) => ({
-        title: doc.title,
-        date: doc.date,
-        time: doc.time,
-        description: doc.description,
-        ...timestamps(doc),
-      })),
-    }),
-    prisma.pick.createMany({
-      data: picks.map((doc) => ({
-        isbn: doc.isbn,
-        title: doc.title,
-        author: doc.author,
-        coverUrl: doc.coverUrl || null,
-        note: doc.note || null, // Mongo stored "" for an emptied note, Postgres uses NULL
-        ...timestamps(doc),
-      })),
-    }),
+    prisma.$executeRaw`TRUNCATE "CatalogBook", "Reservation", "Admin" RESTART IDENTITY`,
     prisma.catalogBook.createMany({
       data: catalog.map((doc) => ({
         isbn: doc.isbn,
@@ -85,7 +65,7 @@ async function copyFromMongo() {
   ]);
 
   console.log(
-    `Copied: ${events.length} events, ${picks.length} picks, ${catalog.length} catalogue books, ` +
+    `Copied: ${catalog.length} catalogue books, ` +
       `${reservations.length} reservations, ${admins.length} admins`
   );
 

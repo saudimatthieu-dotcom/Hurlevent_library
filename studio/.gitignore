@@ -1,0 +1,12 @@
+# dependencies
+/node_modules
+
+# `sanity build` output and the CLI's local cache
+/dist
+/.sanity
+
+# env files
+.env*
+!.env.example
+
+.DS_Store

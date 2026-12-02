@@ -5,29 +5,9 @@ import "dotenv/config";
 // Mongo: import CatalogBook from "../models/catalogBooks";
 import prisma from "../models/prisma";
 
-// Test content (ISBNs checked on Open Library), until the booksellers add the real one from /admin.
-// Each table is only filled when it is empty, so running this twice never duplicates or erases anything.
-
-const events = [
-  {
-    title: "Rencontre avec Pascal Boniface",
-    date: "2026-10-07",
-    time: "19h00",
-    description: "Rencontre et dédicace autour de son dernier livre.",
-  },
-  {
-    title: "Club de lecture",
-    date: "2026-11-05",
-    time: "19h30",
-    description: "On parle des livres du mois, autour d’un verre.",
-  },
-];
-
-const picks = [
-  { isbn: "9782070360024", title: "L’Étranger", author: "Albert Camus", note: "Un classique qu’on relit à chaque âge." },
-  { isbn: "9782253004226", title: "Germinal", author: "Émile Zola", note: "Le roman de la mine, toujours aussi fort." },
-  { isbn: "9782070368228", title: "1984", author: "George Orwell" },
-];
+// Test catalogue (ISBNs checked on Open Library), until the booksellers add the real one from /admin.
+// The table is only filled when it is empty, so running this twice never duplicates or erases anything.
+// Events and coups de cœur are no longer seeded here: they live in Sanity and are created in the Studio.
 
 const catalog = [
   { isbn: "9782070360024", title: "L’Étranger", author: "Albert Camus", category: "Roman" },
@@ -59,18 +39,6 @@ function report(name: string, added: number | null) {
 
 async function seed() {
   // Mongo: await mongoose.connect(process.env.CONNECTION_STRING ?? "");
-
-  if ((await prisma.event.count()) > 0) {
-    report("events", null);
-  } else {
-    report("events", (await prisma.event.createMany({ data: events })).count);
-  }
-
-  if ((await prisma.pick.count()) > 0) {
-    report("picks", null);
-  } else {
-    report("picks", (await prisma.pick.createMany({ data: picks })).count);
-  }
 
   if ((await prisma.catalogBook.count()) > 0) {
     report("catalog", null);

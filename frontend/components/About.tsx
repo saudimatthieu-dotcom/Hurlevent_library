@@ -1,14 +1,25 @@
 import styles from "@/styles/About.module.css";
-import { useTranslation } from "@/utils/i18n";
+import { localize, useTranslation } from "@/utils/i18n";
+import type { LocalizedText } from "@/types/SiteSettings";
 
-export default function About() {
-  const { t } = useTranslation();
+type AboutProps = {
+  text: LocalizedText | null;
+};
+
+export default function About({ text }: AboutProps) {
+  const { t, locale } = useTranslation();
+
+  // In the Studio, an empty line separates two paragraphs
+  const written = localize(text, locale);
+  const paragraphs = written
+    ? written.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter((paragraph) => paragraph.length > 0)
+    : t.about.paragraphs;
 
   return (
     <section className={styles.about}>
       <h2 className={styles.title}>{t.about.title}</h2>
       <div className={styles.text}>
-        {t.about.paragraphs.map((paragraph) => (
+        {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>

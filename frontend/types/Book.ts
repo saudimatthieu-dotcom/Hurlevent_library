@@ -6,11 +6,13 @@ export type Book = {
   coverUrl?: string | null; // Postgres sends null when there is no cover
   // Mongo: note?: string;
   note?: string | null; // the bookseller's comment (optional)
+  photoUrl?: string | null; // the bookseller's own photo of the book (coups de cœur, from Sanity)
 };
 
 export type Pick = Book & {
   // Mongo: _id: string;
-  id: number;
+  // Postgres: id: number;
+  id: string; // Sanity's _id
 };
 
 export type CatalogBook = Book & {

@@ -1,0 +1,29 @@
+{
+  "name": "studio",
+  "version": "1.0.0",
+  "description": "Hurlevent Sanity Studio: where the booksellers edit events, coups de cœur, hours and texts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@sanity/locale-fr-fr": "^1.2.37",
+    "@sanity/vision": "^6.26.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.26.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}
