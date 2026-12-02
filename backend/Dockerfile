@@ -13,4 +13,6 @@ RUN npm run build
 
 ENV NODE_ENV=production
 EXPOSE 4000
-CMD ["npm", "start"]
+# Apply any new migrations, then start. Here rather than in the host's settings (Render's "Docker Command"
+# field kept the quotes and failed), so every host runs the same thing. sh -c is needed for the &&.
+CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]
