@@ -4,7 +4,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 3rem 2rem;
-  background: var(--olive-dark);
+  background: var(--primary-dark);
   color: var(--cream);
   text-align: center;
 }

@@ -11,7 +11,8 @@ const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 const MAX_ITERATIONS = 6;
 const FALLBACK = "Désolé, je n’ai pas réussi à répondre. Demandez conseil à nos libraires en boutique !";
 
-const SYSTEM_PROMPT = `Tu es l’assistant de la librairie indépendante Hurlevent (Paris 20e). Tu aides les clients à trouver un livre.
+const SYSTEM_PROMPT = `Tu es l’assistant de la librairie indépendante hurlevent (Paris 20e). Tu aides les clients à trouver un livre.
+Le nom de la librairie s’écrit toujours en minuscules, même en début de phrase : « hurlevent ».
 Règles :
 - Ne recommande que des livres renvoyés par les outils. N’invente jamais un titre, un auteur ou un événement.
 - Si rien ne correspond, dis-le honnêtement et propose d’essayer un autre mot ou de demander aux libraires.

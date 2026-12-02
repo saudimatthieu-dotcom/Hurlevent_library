@@ -20,11 +20,13 @@ Customers can see the shop's events and picks, browse books by category, and res
 
 - Events ("rencontres"): title, date, time, description, photo or poster
 - Picks ("coups de cœur"): ISBN, title, author, the bookseller's note, optional photo; a duplicate ISBN is refused
+- Booksellers ("les libraires"): portrait, role, a short presentation in French and English, display order
 - Shop info: weekly opening hours, a temporary message ("Fermé exceptionnellement…"), home photo, tagline and About text, in French and English
 - Changes are drafts until published; the site shows them on the next page load
 
 **For the booksellers: admin area** (`/admin`, sign-in required, in French)
 
+- An email to the shop for every new reservation (Resend's HTTP API), with the customer as reply-to; a failed email never blocks the reservation
 - Reservations: mark as ready, collected or cancelled, with an undo button for a misclick; call or email the customer in one tap
 - Catalogue: add a book from the search into a category, remove
 
@@ -149,7 +151,7 @@ Try it from the terminal:
 npx tsx scripts/askAssistant.ts "Je cherche un polar"
 ```
 
-Tests (Jest, 18 tests: the agent loop and its limits, the conversation history, the search, the book details tool and the Sanity tools). The model client, Prisma, Google Books and Sanity are mocked, so no API key or database is needed:
+Tests (Jest, 21 tests: the agent loop and its limits, the conversation history, the search, the book details tool, the Sanity tools and the reservation email). The model client, Prisma, Google Books, Sanity and Resend are mocked, so no API key or database is needed:
 
 ```bash
 npm test
@@ -157,7 +159,7 @@ npm test
 
 ## Deployment
 
-**Backend** (e.g. Render): root directory `backend`, build command `npm install --include=dev && npm run build`, start command `npx prisma migrate deploy && npm start`. Environment: `DATABASE_URL` (a hosted PostgreSQL), `GOOGLE_BOOKS_API_KEY`, `GROQ_API_KEY` (the assistant), `FRONTEND_URL` (the site's address, so only it can call the API), `SANITY_PROJECT_ID` and `SANITY_DATASET` (the assistant's events and picks), `NODE_ENV=production` (stops the assistant from logging what customers type).
+**Backend** (e.g. Render): root directory `backend`, build command `npm install --include=dev && npm run build`, start command `npx prisma migrate deploy && npm start`. Environment: `DATABASE_URL` (a hosted PostgreSQL), `GOOGLE_BOOKS_API_KEY`, `GROQ_API_KEY` (the assistant), `FRONTEND_URL` (the site's address, so only it can call the API), `SANITY_PROJECT_ID` and `SANITY_DATASET` (the assistant's events and picks), `RESEND_API_KEY`, `RESERVATION_EMAIL_TO` and `RESERVATION_EMAIL_FROM` (the reservation email; optional), `NODE_ENV=production` (stops the assistant from logging what customers type).
 
 **Frontend** (e.g. Vercel): root directory `frontend`. Environment: `NEXT_PUBLIC_API_URL` (the backend's address), `SANITY_PROJECT_ID`, `SANITY_DATASET`, `NEXT_PUBLIC_STUDIO_URL` (the Studio's address, linked from `/admin`).
 

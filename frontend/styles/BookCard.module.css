@@ -16,7 +16,7 @@
   justify-content: center;
   aspect-ratio: 2 / 3;
   padding: 1rem;
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
   font-family: var(--font-serif);
   font-size: 1.3rem;
@@ -30,7 +30,7 @@
 }
 
 .author {
-  color: var(--olive);
+  color: var(--primary);
 }
 
 .note {
@@ -42,14 +42,14 @@
   align-self: flex-start;
   margin-top: 0.4rem;
   padding: 0.4rem 1rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 999px;
   background: none;
-  color: var(--olive);
+  color: var(--primary);
   cursor: pointer;
 }
 
 .reserveButton:hover {
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
 }

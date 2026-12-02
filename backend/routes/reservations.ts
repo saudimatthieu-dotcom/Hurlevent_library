@@ -5,6 +5,7 @@ import { ReservationStatus } from "../generated/prisma/client";
 // Mongo: import { requireAdmin, requireValidId } from "../modules/requireAdmin";
 import { requireAdmin, requireIntId } from "../modules/requireAdmin";
 import { isFilled, optionalText } from "../modules/validation";
+import { notifyNewReservation } from "../modules/notify";
 
 const router = Router();
 
@@ -30,6 +31,12 @@ router.post("/", async (req, res) => {
   // status is left out: Postgres applies the default 'pending'
   const savedReservation = await prisma.reservation.create({
     data: { isbn, title, author, customerName, phone, email: optionalText(email) },
+  });
+
+  // Not awaited: the customer gets their answer right away, and a failed email never cancels a reservation
+  // (it is saved and visible in /admin either way). .catch so a failure is logged instead of crashing the server.
+  notifyNewReservation(savedReservation).catch((error) => {
+    console.error("Reservation email not sent:", error);
   });
 
   res.json({ result: true, reservation: savedReservation });

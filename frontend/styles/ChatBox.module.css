@@ -26,7 +26,7 @@
   flex-direction: column;
   width: min(22rem, calc(100vw - 2rem));
   height: min(30rem, calc(100vh - 2rem));
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 12px;
   background: var(--cream);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.7rem 1rem;
-  background: var(--olive-dark);
+  background: var(--primary-dark);
   color: var(--cream);
 }
 
@@ -79,7 +79,7 @@
 
 .customer {
   align-self: flex-end;
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
 }
 
@@ -87,14 +87,14 @@
   display: flex;
   gap: 0.5rem;
   padding: 0.7rem;
-  border-top: 1px solid var(--olive);
+  border-top: 1px solid var(--primary);
 }
 
 .form input {
   flex: 1;
   min-width: 0;
   padding: 0.5rem 0.7rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 8px;
   font: inherit;
 }

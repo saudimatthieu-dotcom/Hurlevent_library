@@ -14,8 +14,8 @@ export const fr = {
   },
 
   hero: {
-    alt: "Les rayonnages de la librairie Hurlevent",
-    title: "Librairie Hurlevent",
+    alt: "Les rayonnages de la librairie hurlevent",
+    title: "Librairie hurlevent",
     tagline: "Librairie indépendante · Paris 20e",
     directions: "Voir l’itinéraire",
   },
@@ -40,10 +40,15 @@ export const fr = {
   about: {
     title: "La librairie",
     paragraphs: [
-      "Hurlevent est une librairie indépendante et généraliste installée en haut de la rue de Belleville, face au métro Télégraphe.",
+      "hurlevent est une librairie indépendante et généraliste installée en haut de la rue de Belleville, face au métro Télégraphe.",
       "Romans, essais, bandes dessinées, jeunesse : nos libraires choisissent chaque livre et vous conseillent avec plaisir. Tout au long de l’année, nous accueillons des rencontres et des dédicaces avec les auteurs.",
       "Un livre n’est pas en rayon ? Nous le commandons pour vous, à retirer en librairie.",
     ],
+  },
+
+  booksellers: {
+    title: "Les libraires",
+    photoAlt: (name: string) => `Portrait de ${name}`,
   },
 
   info: {
@@ -76,9 +81,9 @@ export const fr = {
   },
 
   books: {
-    metaTitle: "Parcourir les livres — Librairie Hurlevent",
+    metaTitle: "Parcourir les livres — Librairie hurlevent",
     metaDescription:
-      "Parcourez les livres de la librairie Hurlevent, réservez-les en ligne et venez les retirer au 238 rue de Belleville. Paiement sur place.",
+      "Parcourez les livres de la librairie hurlevent, réservez-les en ligne et venez les retirer au 238 rue de Belleville. Paiement sur place.",
     title: "Parcourir les livres",
     intro:
       "Parcourez nos livres, réservez-les en ligne et venez les retirer en librairie. Le paiement se fait sur place.",
@@ -96,13 +101,13 @@ export const fr = {
   },
 
   home: {
-    metaTitle: "Librairie Hurlevent — Belleville, Paris 20e",
+    metaTitle: "Librairie hurlevent — Belleville, Paris 20e",
     metaDescription:
       "Librairie indépendante au 238 rue de Belleville, Paris 20e. Rencontres, dédicaces, coups de cœur et réservation en ligne avec retrait en librairie.",
   },
 
   notFound: {
-    metaTitle: "Page introuvable — Librairie Hurlevent",
+    metaTitle: "Page introuvable — Librairie hurlevent",
     title: "Page introuvable",
     text: "Cette page n’existe pas ou a été déplacée.",
     back: "Retour à l’accueil",

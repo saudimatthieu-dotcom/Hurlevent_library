@@ -6,6 +6,7 @@ import type { ShopEvent } from "@/types/ShopEvent";
 import type { Pick } from "@/types/Book";
 import type { OpeningHours } from "@/types/OpeningHours";
 import type { SiteSettings } from "@/types/SiteSettings";
+import type { Bookseller } from "@/types/Bookseller";
 import { openingHours } from "@/data/openingHours";
 import { sanityQuery } from "@/utils/sanity";
 import { useTranslation } from "@/utils/i18n";
@@ -13,6 +14,7 @@ import { useTranslation } from "@/utils/i18n";
 type HomePageProps = {
   events: ShopEvent[];
   picks: Pick[];
+  booksellers: Bookseller[];
   settings: SiteSettings;
 };
 
@@ -25,6 +27,9 @@ const HOME_QUERY = `{
   },
   "picks": *[_type == "pick"] | order(_createdAt desc) {
     "id": _id, isbn, title, author, note, "photoUrl": cover.asset->url
+  },
+  "booksellers": *[_type == "bookseller"] | order(coalesce(order, 999) asc, name asc) {
+    "id": _id, name, role, bio, "photoUrl": photo.asset->url
   },
   "settings": *[_id == "siteSettings"][0] {
     notice, hours, tagline, about,
@@ -41,6 +46,7 @@ type SanityHours = Partial<Record<(typeof DAYS)[number], SanityDay>> | null;
 type HomeQueryResult = {
   events: ShopEvent[];
   picks: Pick[];
+  booksellers: Bookseller[];
   // null until "Infos de la librairie" is published for the first time
   settings: (Omit<SiteSettings, "hours"> & { hours: SanityHours }) | null;
 };
@@ -65,6 +71,7 @@ export const getServerSideProps: GetServerSideProps<HomePageProps> = async () =>
     props: {
       events: content?.events ?? [],
       picks: content?.picks ?? [],
+      booksellers: content?.booksellers ?? [],
       settings: {
         notice: settings?.notice ?? null,
         hours: toOpeningHours(settings?.hours ?? null),
@@ -77,7 +84,7 @@ export const getServerSideProps: GetServerSideProps<HomePageProps> = async () =>
   };
 };
 
-export default function HomePage({ events, picks, settings }: HomePageProps) {
+export default function HomePage({ events, picks, booksellers, settings }: HomePageProps) {
   const { t } = useTranslation();
 
   return (
@@ -86,7 +93,7 @@ export default function HomePage({ events, picks, settings }: HomePageProps) {
         <title>{t.home.metaTitle}</title>
         <meta name="description" content={t.home.metaDescription} />
       </Head>
-      <Home events={events} picks={picks} settings={settings} />
+      <Home events={events} picks={picks} booksellers={booksellers} settings={settings} />
     </>
   );
 }

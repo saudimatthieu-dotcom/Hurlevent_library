@@ -21,7 +21,7 @@
   flex: 1;
   min-width: 0;
   padding: 0.7rem 1rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 999px;
   background: var(--cream);
   font: inherit;
@@ -29,9 +29,9 @@
 
 .searchButton {
   padding: 0.7rem 1.4rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 999px;
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
   cursor: pointer;
 }
@@ -48,7 +48,7 @@
 
 .hint {
   margin: 1rem 0 1.5rem;
-  color: var(--olive);
+  color: var(--primary);
 }
 
 .results {
@@ -66,7 +66,7 @@
 .clear {
   border: none;
   background: none;
-  color: var(--olive);
+  color: var(--primary);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -80,13 +80,13 @@
 
 .categoryLink {
   padding: 0.4rem 1rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 999px;
-  color: var(--olive);
+  color: var(--primary);
 }
 
 .categoryLink:hover {
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
 }
 

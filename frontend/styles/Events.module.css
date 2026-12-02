@@ -1,6 +1,6 @@
 .events {
   padding: 4rem 2rem;
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
 }
 
@@ -57,7 +57,7 @@
 
 .toggle:hover {
   background: var(--cream);
-  color: var(--olive);
+  color: var(--primary);
 }
 
 .past {

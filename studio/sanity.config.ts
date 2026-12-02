@@ -15,7 +15,7 @@ const SINGLETON_ACTIONS = new Set(["publish", "discardChanges", "restore"]);
 
 export default defineConfig({
   name: "default",
-  title: "Librairie Hurlevent",
+  title: "Librairie hurlevent",
 
   projectId,
   dataset: process.env.SANITY_STUDIO_DATASET ?? "production",

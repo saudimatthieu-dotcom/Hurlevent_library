@@ -76,12 +76,12 @@ export const siteSettings = defineType({
       group: "about",
       initialValue: {
         fr: [
-          "Hurlevent est une librairie indépendante et généraliste installée en haut de la rue de Belleville, face au métro Télégraphe.",
+          "hurlevent est une librairie indépendante et généraliste installée en haut de la rue de Belleville, face au métro Télégraphe.",
           "Romans, essais, bandes dessinées, jeunesse : nos libraires choisissent chaque livre et vous conseillent avec plaisir. Tout au long de l’année, nous accueillons des rencontres et des dédicaces avec les auteurs.",
           "Un livre n’est pas en rayon ? Nous le commandons pour vous, à retirer en librairie.",
         ].join("\n\n"),
         en: [
-          "Hurlevent is an independent general bookshop at the top of rue de Belleville, opposite Télégraphe metro station.",
+          "hurlevent is an independent general bookshop at the top of rue de Belleville, opposite Télégraphe metro station.",
           "Novels, essays, comics, children's books: our booksellers choose every book and are happy to advise you. All year round, we host author meetings and signings.",
           "A book isn't on the shelf? We'll order it for you, to collect in the shop.",
         ].join("\n\n"),

@@ -1,8 +1,9 @@
 :root {
-  --olive: #656948; 
-  --olive-dark: #464a31;
+  /* The shop's two colours: the olive of its posters (main) and the plum red of its ceiling */
+  --primary: #656948; /* olive, sampled from the shop's Instagram */
+  --primary-dark: #464a31;
   --cream: #f6f1e7;
-  --burgundy: #6d1f2b;
+  --burgundy: #6b3a3c; /* plum red of the shop's ceiling (photo 2026-12-02), was #6d1f2b */
   --lime: #c3d26a;
   --ink: #2a2924;
 
@@ -19,6 +20,8 @@ body {
 body {
   color: var(--foreground);
   background: var(--background);
+  /* Garamond's lowercase letters are smaller than Inter's: 18px reads like 16px did */
+  font-size: 1.125rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -34,9 +37,25 @@ a {
   text-decoration: none;
 }
 
+/* Browsers give form controls their own system font: make them use Garamond like the rest of the page */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
 h1,
 h2,
 h3 {
   font-family: var(--font-serif);
   font-weight: 600;
+}
+
+/* Page and section titles in lowercase, like the logo ("hurlevent", "rencontres", "coups de cœur").
+   Not h3: those are book and event titles and authors' names, which keep their capitals.
+   Done in CSS, so the text itself stays normal (search engines, screen readers, the Studio). */
+h1,
+h2 {
+  text-transform: lowercase;
 }

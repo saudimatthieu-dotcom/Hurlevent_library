@@ -3,7 +3,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
 }
 
@@ -35,5 +35,5 @@
 .orderButton:hover,
 .languageButton:hover {
   background: var(--cream);
-  color: var(--olive);
+  color: var(--primary);
 }

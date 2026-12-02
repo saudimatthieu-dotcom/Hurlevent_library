@@ -17,7 +17,7 @@
 .field textarea,
 .inline input {
   padding: 0.6rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 4px;
   background: #fff;
   font: inherit;
@@ -34,19 +34,19 @@
 .primary,
 .secondary {
   padding: 0.5rem 1rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 999px;
   cursor: pointer;
 }
 
 .primary {
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
 }
 
 .secondary {
   background: none;
-  color: var(--olive);
+  color: var(--primary);
 }
 
 .danger {
@@ -71,13 +71,13 @@
   border: none;
   border-bottom: 3px solid transparent;
   background: none;
-  color: var(--olive);
+  color: var(--primary);
   font: inherit;
   cursor: pointer;
 }
 
 .activeTab {
-  border-bottom-color: var(--olive);
+  border-bottom-color: var(--primary);
   color: var(--ink);
   font-weight: 600;
 }
@@ -95,7 +95,7 @@
   max-width: 40rem;
   padding: 1.5rem;
   border-radius: 8px;
-  background: rgba(101, 105, 72, 0.08);
+  background: rgba(101, 105, 72, 0.08); /* --primary (olive) at 8% */
 }
 
 .formTitle {
@@ -182,7 +182,7 @@
 }
 
 .muted {
-  color: var(--olive);
+  color: var(--primary);
   font-size: 0.9rem;
 }
 
@@ -205,7 +205,7 @@
 }
 
 .ready {
-  background: var(--olive);
+  background: var(--primary);
 }
 
 .collected,

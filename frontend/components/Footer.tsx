@@ -16,7 +16,7 @@ export default function Footer() {
       >
         Instagram
       </a>
-      <p className={styles.copyright}>© {year} Librairie Hurlevent</p>
+      <p className={styles.copyright}>© {year} Librairie hurlevent</p>
     </footer>
   );
 }

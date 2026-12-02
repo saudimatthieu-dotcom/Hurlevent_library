@@ -15,8 +15,8 @@ export const en: Dictionary = {
   },
 
   hero: {
-    alt: "The shelves of the Hurlevent bookshop",
-    title: "Librairie Hurlevent",
+    alt: "The shelves of the hurlevent bookshop",
+    title: "Librairie hurlevent",
     tagline: "Independent bookshop · Paris 20th",
     directions: "Get directions",
   },
@@ -41,10 +41,15 @@ export const en: Dictionary = {
   about: {
     title: "The bookshop",
     paragraphs: [
-      "Hurlevent is an independent general bookshop at the top of rue de Belleville, opposite Télégraphe metro station.",
+      "hurlevent is an independent general bookshop at the top of rue de Belleville, opposite Télégraphe metro station.",
       "Novels, essays, comics, children's books: our booksellers choose every book and are happy to advise you. All year round, we host author meetings and signings.",
       "A book isn't on the shelf? We'll order it for you, to collect in the shop.",
     ],
+  },
+
+  booksellers: {
+    title: "Our booksellers",
+    photoAlt: (name) => `Portrait of ${name}`,
   },
 
   info: {
@@ -77,9 +82,9 @@ export const en: Dictionary = {
   },
 
   books: {
-    metaTitle: "Browse books — Librairie Hurlevent",
+    metaTitle: "Browse books — Librairie hurlevent",
     metaDescription:
-      "Browse the books of the Hurlevent bookshop, reserve them online and collect them at 238 rue de Belleville. Pay in the shop.",
+      "Browse the books of the hurlevent bookshop, reserve them online and collect them at 238 rue de Belleville. Pay in the shop.",
     title: "Browse books",
     intro: "Browse our books, reserve them online and collect them in the shop. You pay in the shop.",
     searchPlaceholder: "Title, author, ISBN…",
@@ -96,13 +101,13 @@ export const en: Dictionary = {
   },
 
   home: {
-    metaTitle: "Librairie Hurlevent — Belleville, Paris 20th",
+    metaTitle: "Librairie hurlevent — Belleville, Paris 20th",
     metaDescription:
       "Independent bookshop at 238 rue de Belleville, Paris 20th. Author meetings, signings, favourites and online reservation with collection in the shop.",
   },
 
   notFound: {
-    metaTitle: "Page not found — Librairie Hurlevent",
+    metaTitle: "Page not found — Librairie hurlevent",
     title: "Page not found",
     text: "This page doesn't exist or has been moved.",
     back: "Back to the home page",

@@ -21,7 +21,7 @@
 }
 
 .author {
-  color: var(--olive);
+  color: var(--primary);
   margin-bottom: 1.5rem;
 }
 
@@ -39,7 +39,7 @@
 
 .field input {
   padding: 0.6rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 4px;
   font: inherit;
 }
@@ -57,17 +57,17 @@
 .primary,
 .secondary {
   padding: 0.6rem 1.2rem;
-  border: 1px solid var(--olive);
+  border: 1px solid var(--primary);
   border-radius: 999px;
   cursor: pointer;
 }
 
 .primary {
-  background: var(--olive);
+  background: var(--primary);
   color: var(--cream);
 }
 
 .secondary {
   background: none;
-  color: var(--olive);
+  color: var(--primary);
 }

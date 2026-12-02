@@ -7,7 +7,7 @@ export default function AdminPage() {
   return (
     <>
       <Head>
-        <title>Espace libraire — Librairie Hurlevent</title>
+        <title>Espace libraire — Librairie hurlevent</title>
         <meta name="robots" content="noindex" />
       </Head>
       <AdminPanel />

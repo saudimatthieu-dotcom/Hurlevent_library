@@ -31,4 +31,12 @@ export const structure: StructureResolver = (S) =>
             .title("Coups de cœur")
             .defaultOrdering([{ field: "_createdAt", direction: "desc" }]),
         ),
+      S.listItem()
+        .title("Les libraires")
+        .schemaType("bookseller")
+        .child(
+          S.documentTypeList("bookseller")
+            .title("Les libraires")
+            .defaultOrdering([{ field: "order", direction: "asc" }]),
+        ),
     ]);
