@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useRouter } from "next/router";
 import styles from "@/styles/Hero.module.css";
 import { useEffect, useState } from "react";
 import { getOpenStatus, type OpenStatus } from "@/utils/openStatus";
@@ -11,7 +12,9 @@ type HeroProps = {
 
 export default function Hero({ settings }: HeroProps) {
   const { t, locale } = useTranslation();
+  const router = useRouter();
   const [status, setStatus] = useState<OpenStatus | null>(null);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     const update = () => setStatus(getOpenStatus(new Date(), settings.hours, t));
@@ -38,6 +41,32 @@ export default function Hero({ settings }: HeroProps) {
         {notice && <p className={styles.notice}>{notice}</p>}
         <h1 className={styles.title}>{t.hero.title}</h1>
         <p className={styles.tagline}>{tagline}</p>
+        {/* Search first, like the library sites: /livres runs the search from ?q=
+            action + name="q" keep it working before the JavaScript has loaded */}
+        <form
+          className={styles.search}
+          role="search"
+          action={locale === "fr" ? "/livres" : `/${locale}/livres`}
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (query.trim() !== "") {
+              router.push({ pathname: "/livres", query: { q: query.trim() } });
+            }
+          }}
+        >
+          <input
+            type="search"
+            name="q"
+            className={styles.searchInput}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t.books.searchPlaceholder}
+            aria-label={t.books.searchLabel}
+          />
+          <button type="submit" className={styles.searchButton}>
+            {t.books.search}
+          </button>
+        </form>
         <p>238 rue de Belleville · {t.metro}</p>
         {status && (
           <p className={status.isOpen ? styles.open : styles.closed}>

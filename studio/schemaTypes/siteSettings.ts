@@ -23,6 +23,7 @@ export const siteSettings = defineType({
     { name: "hours", title: "Horaires", default: true },
     { name: "home", title: "Accueil" },
     { name: "about", title: "À propos" },
+    { name: "design", title: "Apparence" },
   ],
   fields: [
     defineField({
@@ -86,6 +87,39 @@ export const siteSettings = defineType({
           "A book isn't on the shelf? We'll order it for you, to collect in the shop.",
         ].join("\n\n"),
       },
+    }),
+    // A short list rather than a colour picker: every choice was checked to stay readable.
+    // The values must match PALETTES and FONTS in frontend/utils/theme.ts
+    defineField({
+      name: "palette",
+      title: "Couleurs du site",
+      type: "string",
+      group: "design",
+      description: "Les couleurs des titres, boutons et bandeaux. Le fond crème et le texte ne changent pas.",
+      options: {
+        layout: "radio",
+        list: [
+          { title: "Olive et prune (les couleurs actuelles)", value: "olive-prune" },
+          { title: "Bleu encre et terracotta", value: "encre-terracotta" },
+          { title: "Vert forêt et moutarde", value: "foret-moutarde" },
+        ],
+      },
+      initialValue: "olive-prune",
+    }),
+    defineField({
+      name: "font",
+      title: "Police",
+      type: "string",
+      group: "design",
+      options: {
+        layout: "radio",
+        list: [
+          { title: "EB Garamond (la police actuelle)", value: "garamond" },
+          { title: "Lora (plus ronde)", value: "lora" },
+          { title: "Fraunces (plus de caractère)", value: "fraunces" },
+        ],
+      },
+      initialValue: "garamond",
     }),
   ],
   preview: {

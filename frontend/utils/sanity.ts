@@ -1,6 +1,9 @@
 // Reads what the booksellers publish in Sanity Studio (the studio/ folder).
 // A plain fetch to Sanity's HTTP query API, so no package is needed: same idea as apiRequest in api.ts.
 
+// "import type": only the type is used, so the fonts declared in theme.ts don't come along
+import type { ThemeChoice } from "@/utils/theme";
+
 // No NEXT_PUBLIC_ prefix: only getServerSideProps (on the server) calls Sanity, the browser never does
 const PROJECT_ID = process.env.SANITY_PROJECT_ID;
 const DATASET = process.env.SANITY_DATASET ?? "production";
@@ -30,4 +33,9 @@ export async function sanityQuery<T>(query: string): Promise<T | null> {
   } catch {
     return null;
   }
+}
+
+// The colours and font chosen in Sanity, for the pages that don't already read siteSettings (index.tsx does it in HOME_QUERY)
+export async function getTheme(): Promise<ThemeChoice> {
+  return sanityQuery<ThemeChoice>(`*[_id == "siteSettings"][0]{ palette, font }`);
 }

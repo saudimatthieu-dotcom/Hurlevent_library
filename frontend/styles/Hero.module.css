@@ -37,6 +37,39 @@
   margin-bottom: 1rem;
 }
 
+.search {
+  display: flex;
+  gap: 0.6rem;
+  max-width: 32rem;
+  margin-bottom: 1.5rem;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+}
+
+.searchButton {
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--cream);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.searchButton:hover {
+  background: var(--cream);
+  color: var(--primary);
+}
+
 .mapLink {
   display: inline-block;
   margin-top: 1rem;

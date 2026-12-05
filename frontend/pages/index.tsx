@@ -10,12 +10,14 @@ import type { Bookseller } from "@/types/Bookseller";
 import { openingHours } from "@/data/openingHours";
 import { sanityQuery } from "@/utils/sanity";
 import { useTranslation } from "@/utils/i18n";
+import type { ThemeChoice } from "@/utils/theme";
 
 type HomePageProps = {
   events: ShopEvent[];
   picks: Pick[];
   booksellers: Bookseller[];
   settings: SiteSettings;
+  theme: ThemeChoice; // read by _app.tsx, not by this page
 };
 
 // GROQ, Sanity's query language. Read *[...] as "every document where…", and {...} as "keep these fields".
@@ -35,7 +37,8 @@ const HOME_QUERY = `{
     notice, hours, tagline, about,
     "heroImageUrl": heroImage.asset->url,
     "heroImageAlt": heroImage.alt
-  }
+  },
+  "theme": *[_id == "siteSettings"][0] { palette, font }
 }`;
 
 // Sanity stores the hours by day name (studio/schemaTypes/siteSettings.ts); the site uses an array, Monday first
@@ -49,6 +52,7 @@ type HomeQueryResult = {
   booksellers: Bookseller[];
   // null until "Infos de la librairie" is published for the first time
   settings: (Omit<SiteSettings, "hours"> & { hours: SanityHours }) | null;
+  theme: ThemeChoice;
 };
 
 function toOpeningHours(hours: SanityHours): OpeningHours[] {
@@ -80,6 +84,7 @@ export const getServerSideProps: GetServerSideProps<HomePageProps> = async () =>
         tagline: settings?.tagline ?? null,
         about: settings?.about ?? null,
       },
+      theme: content?.theme ?? null,
     },
   };
 };
