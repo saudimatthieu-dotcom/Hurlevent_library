@@ -2,6 +2,7 @@ import { defineConfig, isDev } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { frFRLocale } from "@sanity/locale-fr-fr";
+import { colorInput } from "@sanity/color-input";
 import { schemaTypes } from "./schemaTypes";
 import { structure, SINGLETON_TYPES } from "./structure";
 
@@ -24,6 +25,8 @@ export default defineConfig({
     structureTool({ structure }),
     // The Studio's menus and buttons in French
     frFRLocale(),
+    // Adds the "color" field type (a colour picker) used for the site's colours in "Infos de la librairie"
+    colorInput(),
     // Vision = a playground to try GROQ queries. Only on your machine (`npm run dev`), not in the booksellers' Studio
     ...(isDev ? [visionTool()] : []),
   ],

@@ -38,7 +38,9 @@ const HOME_QUERY = `{
     "heroImageUrl": heroImage.asset->url,
     "heroImageAlt": heroImage.alt
   },
-  "theme": *[_id == "siteSettings"][0] { palette, font }
+  "theme": *[_id == "siteSettings"][0] {
+    "primary": primaryColor.hex, "accent": accentColor.hex, "light": lightColor.hex, font
+  }
 }`;
 
 // Sanity stores the hours by day name (studio/schemaTypes/siteSettings.ts); the site uses an array, Monday first

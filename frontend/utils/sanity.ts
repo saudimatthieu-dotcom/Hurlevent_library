@@ -37,5 +37,7 @@ export async function sanityQuery<T>(query: string): Promise<T | null> {
 
 // The colours and font chosen in Sanity, for the pages that don't already read siteSettings (index.tsx does it in HOME_QUERY)
 export async function getTheme(): Promise<ThemeChoice> {
-  return sanityQuery<ThemeChoice>(`*[_id == "siteSettings"][0]{ palette, font }`);
+  return sanityQuery<ThemeChoice>(`*[_id == "siteSettings"][0]{
+    "primary": primaryColor.hex, "accent": accentColor.hex, "light": lightColor.hex, font
+  }`);
 }
